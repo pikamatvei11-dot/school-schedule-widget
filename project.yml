@@ -1,0 +1,32 @@
+name: SchoolScheduleWidget
+options:
+  bundleIdPrefix: com.pokiadl
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+targets:
+  SchoolSchedule:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: SchoolSchedule
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.pokiadl.schoolschedule
+      INFOPLIST_KEY_CFBundleDisplayName: School Schedule
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    dependencies:
+      - target: SchoolScheduleWidget
+  SchoolScheduleWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: SchoolScheduleWidget
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.pokiadl.schoolschedule.widget
+      INFOPLIST_KEY_CFBundleDisplayName: School Schedule Widget
+      INFOPLIST_KEY_NSHumanReadableCopyright: ""
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.widgetkit-extension
+      INFOPLIST_KEY_NSExtension_NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).SchoolScheduleWidgetBundle"
